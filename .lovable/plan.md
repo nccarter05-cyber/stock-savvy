@@ -3,15 +3,17 @@
 This is all done in Lovable's settings and on GitHub. No code changes are needed.
 
 ## 1. Connect GitHub (one time)
-- Desktop: More -> Settings -> Git (or the chat box + -> Project -> GitHub). Mobile: Chat mode -> + -> Project -> GitHub.
-- Connect your GitHub account. Lovable creates a new private repository and keeps it in sync with `main`.
+- Desktop: open **More** (the tab above the preview). In its left sidebar, under the **Settings** group, choose **Git**. Another way: in the chat box, click **+** -> **Project** -> **GitHub**.
+- Mobile: Chat mode -> **+** -> **Project** -> **GitHub**.
+- Click **Connect GitHub** and approve access on GitHub. Lovable creates a new private repository synced to `main`.
+- If there's no Connect button, ask a workspace owner or admin to add the GitHub connection first.
 
 ## 2. Create the testing branch
 - In GitHub, open the repo -> branch dropdown -> type `testing` -> "Create branch: testing from main".
 - You can also create a branch from the branch picker in Lovable's Git settings.
 
 ## 3. Switch Lovable to the testing branch
-- Project settings -> Git -> branch picker -> choose `testing`.
+- More -> Git -> branch picker -> choose `testing`.
 - From then on, Lovable's edits go to `testing`, and pushes to `testing` from GitHub show up in Lovable.
 
 ## 4. Switch back
