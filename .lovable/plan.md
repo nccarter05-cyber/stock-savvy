@@ -1,12 +1,29 @@
-## Add quantity adjust controls to Low Stock page
+# Using a GitHub testing branch with this project
 
-Mirror the +/- adjuster from the Inventory page onto each Low Stock card so users can adjust stock without navigating away.
+This is all done in Lovable's settings and on GitHub. No code changes are needed.
 
-### Changes to `src/pages/LowStock.tsx`
-- Pull `updateQuantity` from `useInventory()`.
-- Add local state `adjustAmounts: Record<string, number>` with `getAdjustAmount` / `setAdjustAmount` helpers (default 1), same pattern as Inventory.
-- In each low-stock card, add a footer row with `[-] [number input] [+]` buttons wired to `updateQuantity({ itemId, delta: ±getAdjustAmount(item.id) })`.
-- Import `Button`, `Plus`, `Minus` and reuse existing `Input`.
-- Wrap the controls in a container with `onClick={(e) => e.stopPropagation()}` for consistency (cards aren't clickable here, but keeps the pattern safe).
+## 1. Connect GitHub (one time)
+- Desktop: More -> Settings -> Git (or the chat box + -> Project -> GitHub). Mobile: Chat mode -> + -> Project -> GitHub.
+- Connect your GitHub account. Lovable creates a new private repository and keeps it in sync with `main`.
 
-No other files change. The item stays visible in the list until its `current_quantity` rises above `inventory_minimum`, at which point the existing `getLowStockItems` filter naturally removes it on the next render.
+## 2. Create the testing branch
+- In GitHub, open the repo -> branch dropdown -> type `testing` -> "Create branch: testing from main".
+- You can also create a branch from the branch picker in Lovable's Git settings.
+
+## 3. Switch Lovable to the testing branch
+- Project settings -> Git -> branch picker -> choose `testing`.
+- From then on, Lovable's edits go to `testing`, and pushes to `testing` from GitHub show up in Lovable.
+
+## 4. Switch back
+- Same branch picker -> choose `main`. Lovable loads `main` again.
+- Lovable syncs one branch at a time. Changes on the other branch don't show up until you switch to it.
+
+## 5. Move testing work into main
+- In GitHub, open a Pull Request from `testing` into `main` and merge it.
+- Then switch Lovable back to `main` to see the merged result.
+
+## Things to know
+- Only one branch syncs at a time.
+- The database and live data are shared by both branches. Testing changes to tables or data affect the real app.
+- Publishing puts whatever branch is synced right now on your live site. Switch back to `main` before you publish.
+- Lovable Drafts are another option: you can try changes in a draft without using GitHub branches.
